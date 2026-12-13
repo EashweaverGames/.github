@@ -1,0 +1,88 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended"
+  ],
+  "packageRules": [
+    {
+      "description": "Merge Maven build plugins on a passing branch, including major releases. Only open a PR on explicit dashboard approval.",
+      "matchManagers": [
+        "maven"
+      ],
+      "matchDatasources": [
+        "maven"
+      ],
+      "matchDepTypes": [
+        "build"
+      ],
+      "automerge": true,
+      "automergeType": "branch",
+      "prCreation": "approval",
+      "dependencyDashboardApproval": false,
+      "groupName": "Maven build plugins",
+      "groupSlug": "maven-build-plugins"
+    },
+    {
+      "description": "Merge stable test dependencies and JetBrains annotations after CI.",
+      "matchDatasources": [
+        "maven"
+      ],
+      "matchPackageNames": [
+        "junit:junit",
+        "org.junit*:*",
+        "org.mockito:*",
+        "com.h2database:h2",
+        "org.jetbrains:annotations"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "matchCurrentVersion": "!/^0\\./",
+      "automerge": true,
+      "automergeType": "branch"
+    },
+    {
+      "description": "Merge patch releases of selected runtime libraries after CI.",
+      "matchDatasources": [
+        "maven"
+      ],
+      "matchPackageNames": [
+        "com.github.ben-manes.caffeine:caffeine",
+        "com.github.cryptomorin:XSeries",
+        "io.netty:*",
+        "org.javassist:javassist",
+        "org.bstats:bstats-bukkit",
+        "me.clip:placeholderapi",
+        "com.mysql:mysql-connector-j"
+      ],
+      "matchUpdateTypes": [
+        "patch"
+      ],
+      "matchCurrentVersion": "!/^0\\./",
+      "automerge": true,
+      "automergeType": "branch"
+    },
+    {
+      "description": "Keep Java runtimes and toolchains at the versions selected by maintainers.",
+      "matchDatasources": [
+        "java-version"
+      ],
+      "enabled": false
+    },
+    {
+      "description": "Keep Kotlin tooling, Kotlin libraries and JDK/JRE packages on the selected versions.",
+      "matchPackageNames": [
+        "org.jetbrains.kotlin:*",
+        "org.jetbrains.kotlin.*:*",
+        "org.jetbrains.kotlin",
+        "org.jetbrains.kotlin.*",
+        "JetBrains/kotlin",
+        "kotlin",
+        "java-jdk",
+        "java-jre"
+      ],
+      "enabled": false
+    }
+  ]
+}
